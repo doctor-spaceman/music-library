@@ -23,8 +23,8 @@ class MusicUserConfig extends LitElement {
     this.cloudUrl = 'https://discogs-oauth-irmuxojohq-wl.a.run.app';
     this.userAgent = 'MusicLibrary/1.0 +https://mattmclean.net';
     this.$usernameInputRef = createRef();
-    if (window.localStorage.getItem('music-library-user')) {
-      this.username = JSON.parse(window.localStorage.getItem('music-library-user')) || '';
+    if (window.localStorage.getItem('music_library_user')) {
+      this.username = JSON.parse(window.localStorage.getItem('music_library_user')) || '';
     }
   }
 
@@ -146,7 +146,7 @@ class MusicUserConfig extends LitElement {
             window.localStorage.setItem('music_library_user', JSON.stringify(this.username))
           } catch (error) {
             console.warn('Could not add username to localStorage')
-            console.log(error.mesasge)
+            console.log(error.message)
           }
         }
       }

@@ -81,8 +81,8 @@ class MusicGrid extends LitElement {
       'music-library:user-changed',
       this._handleUserChange,
     );
-    if (window.localStorage.getItem('music-library-user')) {
-      this.username = JSON.parse(window.localStorage.getItem('music-library-user'));
+    if (window.localStorage.getItem('music_library_user')) {
+      this.username = JSON.parse(window.localStorage.getItem('music_library_user'));
       this._initializeGrid();
     }
   }
