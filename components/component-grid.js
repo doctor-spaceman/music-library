@@ -483,7 +483,7 @@ class MusicGrid extends LitElement {
         width: 100vw;
         
         img {
-          width: 66w;
+          width: 66vw;
         }
 
         @media screen and (min-width: 600px) {
