@@ -26,15 +26,15 @@ class MusicUserConfig extends LitElement {
     if (window.localStorage.getItem('music_library_user')) {
       this.username = JSON.parse(window.localStorage.getItem('music_library_user')) || '';
     }
+    this.authVerifier = this._setAuthValue('verifier');
+    this.authToken = this._setAuthValue('token');
+    this.authTokenSecret = this._setAuthValue('token_secret');
   }
 
   connectedCallback() {
     super.connectedCallback();
 
     this.$musicGrid = document.querySelector('music-grid');
-    this.authVerifier = this._setAuthValue('verifier');
-    this.authToken = this._setAuthValue('token');
-    this.authTokenSecret = this._setAuthValue('token_secret');
     window.history.replaceState({}, document.title, `${window.location.href.split('?')[0]}` );
     this._authorizeAccess();
   }
@@ -110,7 +110,6 @@ class MusicUserConfig extends LitElement {
     if (response?.ok) {
       const responseParsed = await response.json()
       if (responseParsed) {
-        console.log('responseParsed:', responseParsed);
         try {
           window.localStorage.setItem('music_library_oauth_token_secret', JSON.stringify(responseParsed.oauth_token_secret));
         } catch (error) {

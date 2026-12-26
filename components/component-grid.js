@@ -137,14 +137,14 @@ class MusicGrid extends LitElement {
     const storedMusicLibraryData = getLocalStorageWithExpiry('music_library_data');
     if (!storedMusicLibraryData) {
       await this._getFolders();
-      if (this.collectionData.folders.length) {
+      if (this.collectionData?.folders?.length) {
         this._organizeFolders();
       }
     } else {
       if (Object.keys(storedMusicLibraryData)?.length) {
         this.collectionData = storedMusicLibraryData;
         console.log("Data loaded from storage");
-        if (this.collectionData.folders.length) {
+        if (this.collectionData?.folders?.length) {
           this._organizeFolders();
           this.requesting = false;
         }
@@ -163,6 +163,7 @@ class MusicGrid extends LitElement {
 
   _getFolders = async () => {
     try {
+      await customElements.whenDefined('music-user-config');
       const foldersResponse = await fetch(this.cloudUrl, {
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
@@ -173,7 +174,7 @@ class MusicGrid extends LitElement {
           username: this.username,
         }),
       });
-      if (foldersResponse) {
+      if (foldersResponse?.ok) {
         this.collectionData = await foldersResponse.json();
         this.requestUpdate();
         this.renderRoot.querySelector('wa-tab-group')?.setAttribute('active', folderName);
@@ -182,15 +183,20 @@ class MusicGrid extends LitElement {
         setLocalStorageWithExpiry(
           'music_library_data',
           JSON.stringify(this.collectionData),
-          604800000
+          60000
         );
         this.requesting = false;
+      } else {
+        const body = await foldersResponse.json();
+        throw new Error('Could not retrieve folder contents.', { cause: body?.error });
       }
     } catch(error) {
-      console.warn('Could not retrieve folder contents.');
-      console.log(error.message);
+      console.warn(error.message, error.cause);
       this.requestFailed = true;
       this.requesting = false;
+
+      // Force logout
+      this.$userConfig?._logout();
     }
   }
 
@@ -408,7 +414,7 @@ class MusicGrid extends LitElement {
   render() {
     return html`
       ${when(
-        this.collectionData.folders.some(folder => folder.contents.length),
+        this.collectionData?.folders?.some(folder => folder.contents.length),
         () => html`
           <wa-tab-group>
             ${repeat(
@@ -480,17 +486,18 @@ class MusicGrid extends LitElement {
     utilities,
     css`
       .intro {
-        width: 100vw;
+        width: 100%;
         
         img {
-          width: 66vw;
+          width: 66%;
         }
 
         @media screen and (min-width: 600px) {
+          max-width: 824px;
           width: 66vw;
           
           img {
-            width: 48vw;
+            width: 84%;
           }
         }
       }
