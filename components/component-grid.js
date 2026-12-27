@@ -183,7 +183,7 @@ class MusicGrid extends LitElement {
         setLocalStorageWithExpiry(
           'music_library_data',
           JSON.stringify(this.collectionData),
-          60000
+          604800000
         );
         this.requesting = false;
       } else {
